@@ -1,0 +1,2648 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syifa Ayatulloh — Electrical Maintenance & Power Plant Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        limeAccent: '#C6F45E',
+                        limeHover: '#b5e843',
+                        darkBg: '#121516',
+                        cardGray: '#F4F5F6',
+                        surfaceLight: '#FAFAFA'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi halus untuk scrollbar dan animasi */
+        body {
+            background-color: #FAFAFA;
+            color: #121516;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        .glass-dark {
+            background: rgba(25, 30, 32, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .hero-curve {
+            border-bottom-left-radius: 3rem;
+        }
+        @media (max-width: 1024px) {
+            .hero-curve {
+                border-radius: 2rem;
+            }
+        }
+        .project-card {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+        }
+        /* Animasi garis bawah hijau limau */
+        .lime-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .lime-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 115%;
+            height: 6px;
+            background: linear-gradient(90deg, #C6F45E 0%, rgba(198, 244, 94, 0) 100%);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-limeAccent selection:text-darkBg">
+
+    <!-- MAIN CONTAINER -->
+    <div class="max-w-[1440px] mx-auto bg-white shadow-sm min-h-screen flex flex-col">
+
+        <!-- NAVBAR & HERO WRAPPER -->
+        <div class="relative overflow-hidden">
+            
+            <!-- HEADER / NAVIGATION -->
+            <header class="relative z-30 max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-4 flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 bg-darkBg rounded-xl flex items-center justify-center text-limeAccent transition-transform group-hover:scale-105">
+                        <i data-lucide="zap" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <span class="font-display font-extrabold text-xl tracking-tight text-darkBg">Syifa.El</span>
+                </a>
+
+                <!-- Desktop Menu Pills -->
+                <nav class="hidden md:flex items-center gap-1 bg-cardGray/80 backdrop-blur-md p-1.5 rounded-full border border-gray-200/60">
+                    <a href="#beranda" class="px-4 py-1.5 rounded-full bg-limeAccent text-darkBg font-medium text-sm transition">Beranda</a>
+                    <a href="#proyek" class="px-4 py-1.5 rounded-full text-gray-600 hover:text-darkBg font-medium text-sm transition">Dokumentasi Kerja</a>
+                    <a href="#pengalaman" class="px-4 py-1.5 rounded-full text-gray-600 hover:text-darkBg font-medium text-sm transition">Pengalaman</a>
+                    <a href="#keahlian" class="px-4 py-1.5 rounded-full text-gray-600 hover:text-darkBg font-medium text-sm transition">Sertifikasi & Skill</a>
+                    <a href="#kontak" class="px-4 py-1.5 rounded-full text-gray-600 hover:text-darkBg font-medium text-sm transition">Kontak</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-3">
+                    <button onclick="focusSearch()" aria-label="Cari Pengalaman" class="w-10 h-10 rounded-full bg-white/90 hover:bg-gray-100 border border-gray-200 flex items-center justify-center text-darkBg shadow-sm transition">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="openContactModal()" class="bg-darkBg hover:bg-gray-800 text-white text-sm font-medium px-5 py-2.5 rounded-full flex items-center gap-2 transition shadow-sm">
+                        <span>Hubungi Saya</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-limeAccent"></i>
+                    </button>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" class="md:hidden w-10 h-10 rounded-full bg-cardGray flex items-center justify-center text-darkBg">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 z-30 relative">
+                <div class="bg-cardGray rounded-2xl p-4 flex flex-col gap-2 border border-gray-200">
+                    <a href="#beranda" class="px-4 py-2 rounded-xl bg-limeAccent text-darkBg font-semibold text-sm">Beranda</a>
+                    <a href="#proyek" class="px-4 py-2 rounded-xl text-gray-700 hover:bg-white font-medium text-sm">Dokumentasi Kerja</a>
+                    <a href="#pengalaman" class="px-4 py-2 rounded-xl text-gray-700 hover:bg-white font-medium text-sm">Pengalaman</a>
+                    <a href="#keahlian" class="px-4 py-2 rounded-xl text-gray-700 hover:bg-white font-medium text-sm">Sertifikasi & Skill</a>
+                    <a href="#kontak" class="px-4 py-2 rounded-xl text-gray-700 hover:bg-white font-medium text-sm">Kontak</a>
+                </div>
+            </div>
+
+            <!-- HERO SECTION -->
+            <section id="beranda" class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-16 lg:pb-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                    
+                    <!-- Left Typography Column -->
+                    <div class="lg:col-span-6 z-10 pt-2 lg:pt-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cardGray text-xs font-medium text-gray-700 mb-5">
+                            <span class="w-2 h-2 rounded-full bg-[#88C414] animate-pulse"></span>
+                            Electrical Maintenance • Power Plant • Troubleshooting
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[3.35rem] leading-[1.1] tracking-tight text-darkBg mb-5">
+                            Syifa<br>
+                            Ayatulloh,<br>
+                            <span class="text-[#88C414] lime-underline">A.Md.T.</span>
+                        </h1>
+
+                        <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-7 max-w-md">
+                            Lulusan D3 Teknik Listrik Politeknik Negeri Madiun dengan spesialisasi <strong>Electrical Maintenance</strong>, instalasi & terminasi kabel 1–10 kV, serta pemeliharaan sistem distribusi <strong>Power Plant hingga 220 kV GIS</strong>.
+                        </p>
+
+                        <!-- Hero CTA Buttons -->
+                        <div class="flex flex-wrap items-center gap-4">
+                            <a href="#proyek" class="bg-limeAccent hover:bg-limeHover text-darkBg font-semibold text-sm sm:text-base px-6 py-3.5 rounded-full inline-flex items-center gap-2.5 transition shadow-sm hover:shadow">
+                                <span>Lihat Dokumentasi</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+
+                            <button onclick="openShowreelModal()" class="inline-flex items-center gap-3 group text-left pr-2">
+                                <span class="w-11 h-11 rounded-full border border-gray-300 group-hover:border-darkBg group-hover:bg-darkBg group-hover:text-white flex items-center justify-center transition">
+                                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                                </span>
+                                <span class="text-xs sm:text-sm font-medium text-gray-600 group-hover:text-darkBg leading-tight">
+                                    Ringkasan<br>Profil & CV
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Quick Social & Contact Pills di Halaman Awal -->
+                        <div class="flex flex-wrap items-center gap-2.5 mt-6 pt-5 border-t border-gray-200/70">
+                            <a href="https://www.linkedin.com/in/syifa-ayatulloh-897193329/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-cardGray hover:bg-darkBg hover:text-white text-darkBg text-xs font-semibold transition">
+                                <i data-lucide="linkedin" class="w-3.5 h-3.5 text-[#0a66c2]"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="mailto:syifaayt@gmail.com" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-cardGray hover:bg-darkBg hover:text-white text-darkBg text-xs font-semibold transition">
+                                <i data-lucide="mail" class="w-3.5 h-3.5 text-rose-500"></i>
+                                <span>syifaayt@gmail.com</span>
+                            </a>
+                            <a href="https://wa.me/6283849023582" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-cardGray hover:bg-darkBg hover:text-white text-darkBg text-xs font-semibold transition">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Visual Composition: Foto Profil Agak Kecil & Tidak di Tengah (Rata Kanan/Kiri) -->
+                    <div class="lg:col-span-6 relative">
+                        <div class="relative rounded-[2.5rem] bg-slate-900 p-6 sm:p-8 shadow-lg overflow-hidden flex flex-col justify-between min-h-[340px] sm:min-h-[380px]">
+                            <!-- Decorative Orbital SVG Ring -->
+                            <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-35" viewBox="0 0 600 450" fill="none">
+                                <ellipse cx="300" cy="240" rx="260" ry="95" transform="rotate(-14 300 240)" stroke="white" stroke-width="1.5"/>
+                            </svg>
+
+                            <!-- Baris Atas: Foto Profil Agak Kecil & Diposisikan di Sisi Kanan (Bukan di Tengah) -->
+                            <div class="relative z-10 flex items-center justify-between gap-4">
+                                <!-- Info Singkat di Sisi Kiri Kartu -->
+                                <div class="text-left">
+                                    <span class="inline-block px-3 py-1 rounded-full bg-limeAccent/20 text-limeAccent text-[11px] font-semibold mb-2">
+                                        220 kV Power Plant
+                                    </span>
+                                    <p class="font-display font-bold text-white text-base sm:text-lg leading-snug">
+                                        Syifa Ayatulloh
+                                    </p>
+                                    <p class="text-xs text-gray-400 mt-0.5">
+                                        Magetan, Jawa Timur
+                                    </p>
+                                </div>
+
+                                <!-- Foto Profil Ukuran Ringkas (w-28 h-28 / sm:w-36 sm:h-36) di Sisi Kanan -->
+                                <div class="relative shrink-0 ml-auto">
+                                    <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-limeAccent shadow-xl bg-slate-800">
+                                        <img 
+                                            src="foto-profil.png.jpeg" 
+                                            alt="Syifa Ayatulloh — Electrical Maintenance & Power Plant" 
+                                            onerror="this.src='https://placehold.co/300x300/1e293b/C6F45E?text=foto-profil.png'"
+                                            class="w-full h-full object-cover object-top"
+                                        >
+                                    </div>
+                                    <span class="absolute -bottom-1 -left-2 bg-darkBg text-limeAccent border border-limeAccent/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow">
+                                        D3 Listrik
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Baris Bawah: Dua Kartu Sertifikasi Resmi -->
+                            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-6">
+                                <!-- Glass Card: Sertifikasi ESDM -->
+                                <div class="glass-card rounded-2xl p-3.5 shadow-lg transition hover:scale-[1.02]">
+                                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-7 h-7 rounded-lg bg-limeAccent/60 text-darkBg flex items-center justify-center shrink-0">
+                                                <i data-lucide="shield-check" class="w-4 h-4 text-[#4a6e00]"></i>
+                                            </span>
+                                            <h3 class="font-display font-bold text-xs sm:text-sm text-darkBg leading-tight">Tersertifikasi ESDM</h3>
+                                        </div>
+                                        <i data-lucide="award" class="w-4 h-4 text-gray-600 shrink-0"></i>
+                                    </div>
+                                    <p class="text-[11px] text-gray-700 leading-snug">
+                                        Sertifikat Kompetensi Instalasi Tenaga Listrik & Standar K3 Ketenagalistrikan.
+                                    </p>
+                                </div>
+
+                                <!-- Glass Card: Sertifikasi PT BTIIG -->
+                                <div class="glass-card rounded-2xl p-3.5 shadow-lg transition hover:scale-[1.02]">
+                                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-7 h-7 rounded-lg bg-limeAccent/60 text-darkBg flex items-center justify-center shrink-0">
+                                                <i data-lucide="badge-check" class="w-4 h-4 text-[#4a6e00]"></i>
+                                            </span>
+                                            <h3 class="font-display font-bold text-xs sm:text-sm text-darkBg leading-tight">Tersertifikasi PT BTIIG</h3>
+                                        </div>
+                                        <i data-lucide="award" class="w-4 h-4 text-gray-600 shrink-0"></i>
+                                    </div>
+                                    <p class="text-[11px] text-gray-700 leading-snug">
+                                        Sertifikat Kompetensi Elektrik (Predikat Sangat Baik) — Power Plant & Maintenance.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- PORTFOLIO / FIELD DOCUMENTATION SECTION -->
+        <section id="proyek" class="max-w-7xl mx-auto px-4 sm:px-8 py-10 w-full">
+            
+            <!-- Filter Pills & Search Bar -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-gray-100">
+                <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar" id="categoryFilters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-darkBg text-white transition shrink-0">
+                        Semua Dokumentasi (01–27)
+                    </button>
+                    <button data-filter="btiig" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-gray-600 hover:bg-cardGray transition shrink-0">
+                        PT Baoshuo Taman Industry (01–10)
+                    </button>
+                    <button data-filter="global" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-gray-600 hover:bg-cardGray transition shrink-0">
+                        CV Global Technindo (11–20)
+                    </button>
+                    <button data-filter="ta" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-gray-600 hover:bg-cardGray transition shrink-0">
+                        Tugas Akhir / Skripsi (21–27)
+                    </button>
+                    <button data-filter="testing" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-gray-600 hover:bg-cardGray transition shrink-0">
+                        Testing & Megger
+                    </button>
+                    <button data-filter="panel" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-gray-600 hover:bg-cardGray transition shrink-0">
+                        Panel & AutoCAD
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="relative flex-1 md:w-60">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            oninput="filterProjects()"
+                            placeholder="Cari dokumentasi kerja..." 
+                            class="w-full pl-9 pr-4 py-2 rounded-full bg-cardGray text-xs sm:text-sm text-darkBg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-limeAccent"
+                        >
+                        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State saat pencarian tidak ditemukan -->
+            <div id="emptyState" class="hidden text-center py-12 bg-cardGray rounded-3xl mt-6">
+                <p class="font-display font-bold text-darkBg text-base">Dokumentasi tidak ditemukan</p>
+                <p class="text-xs text-gray-500 mt-1">Coba kata kunci lain atau pilih kategori "Semua Perusahaan".</p>
+            </div>
+
+            <!-- ===================================================================== -->
+            <!-- KELOMPOK 1: PT BAOSHUO TAMAN INDUSTRY INVESTMENT GROUP (FOTO 01 - 10) -->
+            <!-- ===================================================================== -->
+            <div id="group-btiig" class="mt-8">
+                <!-- Header Pemisah Perusahaan 1 -->
+                <div class="bg-cardGray rounded-[1.75rem] p-6 sm:p-8 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-gray-200/70">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-bold text-[#5b8700] mb-2">
+                            <span class="w-2 h-2 rounded-full bg-limeAccent"></span>
+                            DOKUMENTASI 01 – 10 • POWER PLANT MAINTENANCE (MOROWALI, SULAWESI TENGAH)
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-darkBg">
+                            PT Baoshuo Taman Industry Investment Group (PT BTIIG)
+                        </h2>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1">
+                            Electrical Maintenance Technician – Power Plant • Nov 2025 – Mei 2026 (Kubikel 10 kV, Kabel 1–10 kV, Motor 3 Fasa, Battery Bank & Megger Test)
+                        </p>
+                    </div>
+                    <span class="px-4 py-2 rounded-full bg-white text-darkBg text-xs font-semibold shadow-2xs shrink-0 w-fit">
+                        10 Dokumentasi Lapangan
+                    </span>
+                </div>
+
+                <!-- Grid Kartu 01 sampai 10 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Project Card 01: Mobilisasi & Penempatan Kubikel Switchgear -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="btiig hv" data-title="01. Mobilisasi & Penempatan Kubikel Panel Switchgear" onclick="openProjectModal(0)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <video 
+                                    src="proyek-1.MOV" 
+                                    poster="proyek-1.jpg"
+                                    autoplay loop muted playsinline
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                ></video>
+                                <img 
+                                    src="proyek-1.jpg" 
+                                    alt="Mobilisasi & Penempatan Kubikel Switchgear"
+                                    style="display:none;"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-1.MOV'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-[#6ba300]">01</span> • Switchgear Install
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-1.MOV</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Mobilisasi & Penempatan Kubikel</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Pemindahan dan penempatan unit kubikel panel distribusi menggunakan hand pallet di ruang switchgear pembangkit sesuai standar K3.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="server" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">MV Switchgear</span>
+                                    <span class="text-[10px] text-gray-400">Erection & Positioning</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="hard-hat" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">PT BTIIG</span>
+                                    <span class="text-[10px] text-gray-400">Standar K3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 02: Penarikan & Penggelaran Kabel Daya Tegangan Menengah -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="btiig hv" data-title="02. Penarikan & Penggelaran Kabel Daya 1–10 kV" onclick="openProjectModal(1)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <video 
+                                    src="proyek-2.MOV" 
+                                    poster="proyek-2.JPG"
+                                    autoplay loop muted playsinline
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                ></video>
+                                <img 
+                                    src="proyek-2.JPG" 
+                                    alt="Penarikan Kabel Daya Tegangan Menengah"
+                                    style="display:none;"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-2.MOV'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-amber-600">02</span> • Cable Pulling
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-2.MOV</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Penarikan Kabel Daya 1–10 kV</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Penggelaran dan penataan jalur kabel daya berpenampang besar untuk suplai utama peralatan industri serta pembangkit listrik.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="cable" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">1 kV – 10 kV</span>
+                                    <span class="text-[10px] text-gray-400">Power Cable Pulling</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Power Plant</span>
+                                    <span class="text-[10px] text-gray-400">Morowali</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 03: Terminasi Kabel Tegangan Menengah 10 kV pada Kubikel -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="btiig hv" data-title="03. Terminasi Kabel Tegangan Menengah 10 kV (Heat-Shrink)" onclick="openProjectModal(2)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <video 
+                                    src="proyek-3.MOV" 
+                                    poster="proyek-3.JPG"
+                                    autoplay loop muted playsinline
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                ></video>
+                                <img 
+                                    src="proyek-3.JPG" 
+                                    alt="Terminasi Kabel 10 kV pada Kubikel Switchgear"
+                                    style="display:none;"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-3.MOV'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-rose-500">03</span> • 10 kV Termination
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-3.MOV</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Terminasi Kabel 10 kV Kubikel</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Pemasangan kit terminasi heat-shrink 3 fasa (R-S-T), sepatu kabel (cable lug), serta grounding shield di dalam kubikel 10 kV.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">10 kV MV Cable</span>
+                                    <span class="text-[10px] text-gray-400">Heat-Shrink & Lug</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">3-Phase R-S-T</span>
+                                    <span class="text-[10px] text-gray-400">Kubikel Switchgear</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 04: Overhaul & Pembersihan Stator/Rotor Motor Listrik -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="btiig motor" data-title="04. Overhaul, Pembongkaran & Pembersihan Motor Listrik" onclick="openProjectModal(3)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <video 
+                                    src="proyek-4.MOV" 
+                                    poster="proyek-4.JPG"
+                                    autoplay loop muted playsinline
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                ></video>
+                                <img 
+                                    src="proyek-4.JPG" 
+                                    alt="Overhaul dan Pembersihan Komponen Motor Listrik"
+                                    style="display:none;"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-4.MOV'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-orange-600">04</span> • Motor Overhaul
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-4.MOV</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Overhaul & Cleaning Motor Listrik</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Pembongkaran casing, pembersihan belitan stator menggunakan contact cleaner, serta pemeriksaan rotor dan bearing motor.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Stator & Rotor</span>
+                                    <span class="text-[10px] text-gray-400">Corrective Maintenance</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Contact Cleaner</span>
+                                    <span class="text-[10px] text-gray-400">Preventive Care</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 05 (Featured Lime Gradient Card): Pengujian Internal Resistance Battery Bank DC -->
+                    <article class="project-card bg-gradient-to-b from-cardGray via-[#e7f8bc] to-limeAccent/80 rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer border border-limeAccent/40" data-category="btiig testing hv" data-title="05. Pengujian Internal Resistance & Tegangan Battery Bank DC" onclick="openProjectModal(4)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <video 
+                                    src="proyek-5.MOV" 
+                                    poster="proyek-5.JPG"
+                                    autoplay loop muted playsinline
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                ></video>
+                                <img 
+                                    src="proyek-5.JPG" 
+                                    alt="Pengujian Battery Internal Resistance Tester"
+                                    style="display:none;"
+                                    onerror="this.src='https://placehold.co/600x400/d9f99d/1e293b?text=proyek-5.MOV'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-[#5b8700]">05</span> • Battery Testing
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-5.MOV</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-darkBg group-hover:text-white transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Uji Internal Resistance Battery Bank</h3>
+                                <p class="text-xs sm:text-sm text-gray-700 line-clamp-2">
+                                    Pengukuran tegangan sel (2.25V) dan resistansi internal (0.289 mΩ) pada sistem DC Battery Bank proteksi pembangkit menggunakan Battery Tester.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-darkBg/10 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center text-darkBg shadow-2xs">
+                                    <i data-lucide="battery-charging" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">2.25V / 0.289mΩ</span>
+                                    <span class="text-[10px] text-gray-700">DC Backup System</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center text-darkBg shadow-2xs">
+                                    <i data-lucide="gauge" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Battery Tester</span>
+                                    <span class="text-[10px] text-gray-700">Preventive Check</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 06: Inspeksi & Pemasangan Motor Induksi 3 Fasa (WEG) -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="btiig motor" data-title="06. Inspeksi & Pemasangan Motor Listrik 3 Fasa WEG" onclick="openProjectModal(5)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <video 
+                                    src="proyek-6.MOV" 
+                                    poster="proyek-6.JPG"
+                                    autoplay loop muted playsinline
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                ></video>
+                                <img 
+                                    src="proyek-6.JPG" 
+                                    alt="Inspeksi Motor Listrik 3 Fasa WEG"
+                                    style="display:none;"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-6.MOV'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-[#6ba300]">06</span> • 3-Phase Motor
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-6.MOV</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Inspeksi Motor Listrik 3 Fasa (WEG)</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Pengecekan fisik, putaran poros (shaft), terminal box, serta kesiapan pemasangan unit motor induksi 3 fasa sebelum pengoperasian.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Motor WEG 3Ø</span>
+                                    <span class="text-[10px] text-gray-400">Inspeksi Mekanik & Listrik</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Ready to Run</span>
+                                    <span class="text-[10px] text-gray-400">Verifikasi Unit</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 07: Rigging & Pemasangan Motor Pompa Kapasitas Besar -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="btiig motor hv" data-title="07. Rigging & Pemasangan Motor Pompa Kapasitas Besar" onclick="openProjectModal(6)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <video 
+                                    src="proyek-7.MOV" 
+                                    poster="proyek-7.JPG"
+                                    autoplay loop muted playsinline
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                ></video>
+                                <img 
+                                    src="proyek-7.JPG" 
+                                    alt="Rigging dan Pemasangan Motor Kapasitas Besar"
+                                    style="display:none;"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-7.MOV'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-emerald-600">07</span> • Heavy Rigging
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-7.MOV</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Rigging & Alignment Motor Berat</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Koordinasi tim pemeliharaan dalam pengangkatan (chain block rigging) dan pemasangan kembali motor pompa berdaya besar di area turbin/pompa.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="anchor" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Chain Block</span>
+                                    <span class="text-[10px] text-gray-400">Heavy Motor Install</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Teamwork K3</span>
+                                    <span class="text-[10px] text-gray-400">Power Plant</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 08: Pengujian Tahanan Isolasi (Megger Test) pada Kubikel -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="btiig testing hv" data-title="08. Pengujian Tahanan Isolasi (Megger Test) Kubikel & Kabel" onclick="openProjectModal(7)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <video 
+                                    src="proyek-8.MOV" 
+                                    poster="proyek-8.JPG"
+                                    autoplay loop muted playsinline
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                ></video>
+                                <img 
+                                    src="proyek-8.JPG" 
+                                    alt="Pengujian Megger Insulation Tester"
+                                    style="display:none;"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-8.MOV'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-blue-600">08</span> • Megger Testing
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-8.MOV</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Insulation Resistance Test (Megger)</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Pengujian tahanan isolasi tegangan tinggi menggunakan Digital Insulation Tester (terbaca > 9.99 GΩ) sebelum pemberian tegangan (energize).
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">&gt; 9.99 GΩ</span>
+                                    <span class="text-[10px] text-gray-400">Insulation Resistance</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Pre-Energize</span>
+                                    <span class="text-[10px] text-gray-400">Komisioning</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 09: Perakitan Rangkaian Kontrol Hoist / Crane & Pendant Switch -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="btiig panel motor" data-title="09. Wiring Rangkaian Kontrol Hoist Crane (Kontaktor & Pendant)" onclick="openProjectModal(8)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <video 
+                                    src="proyek-9.MOV" 
+                                    poster="proyek-9.JPG"
+                                    autoplay loop muted playsinline
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                ></video>
+                                <img 
+                                    src="proyek-9.MOV" 
+                                    alt="Perakitan Panel Kontrol Hoist Crane dan Pendant Switch"
+                                    style="display:none;"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-9.MOV'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-purple-600">09</span> • Control Wiring
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-9.MOV</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Wiring Kontrol Hoist & Pendant Switch</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Perakitan rangkaian kontrol 4 kontaktor Schneider (Forward-Reverse), trafo kontrol, MCB, dan tombol pendant crane beserta emergency stop.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="toggle-right" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">4 Kontaktor</span>
+                                    <span class="text-[10px] text-gray-400">& Trafo Kontrol</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">PT BTIIG</span>
+                                    <span class="text-[10px] text-gray-400">Power Plant</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 10: Pengecekan Terminal Blok & Troubleshooting Panel Kontrol -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="btiig panel testing" data-title="10. Pengecekan Terminal Blok & Troubleshooting Rangkaian Kontrol" onclick="openProjectModal(9)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <video 
+                                    src="proyek-10.MOV" 
+                                    poster="proyek-10.JPG"
+                                    autoplay loop muted playsinline
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                ></video>
+                                <img 
+                                    src="proyek-10.JPG" 
+                                    alt="Pengecekan Terminal Blok dan Troubleshooting Panel"
+                                    style="display:none;"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-10.MOV'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-sky-600">10</span> • Troubleshooting
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-10.MOV</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Inspeksi Terminal Blok & Wiring Panel</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Verifikasi pengencangan terminal blok (TB), pelabelan kabel (wire numbering), dan pelacakan gangguan sinyal kontrol sesuai wiring diagram.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="search-check" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Terminal Block</span>
+                                    <span class="text-[10px] text-gray-400">Wire Numbering</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">PT BTIIG</span>
+                                    <span class="text-[10px] text-gray-400">Power Plant</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- ===================================================================== -->
+            <!-- KELOMPOK 2: CV GLOBAL TECHNINDO (FOTO 11 - 20)                        -->
+            <!-- ===================================================================== -->
+            <div id="group-global" class="mt-14 pt-10 border-t border-gray-200/80">
+                <!-- Header Pemisah Perusahaan 2 -->
+                <div class="bg-gradient-to-r from-[#eef9d4] via-cardGray to-cardGray rounded-[1.75rem] p-6 sm:p-8 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-limeAccent/60">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-bold text-[#4a6e00] mb-2">
+                            <span class="w-2 h-2 rounded-full bg-[#6ba300]"></span>
+                            DOKUMENTASI 11 – 20 • PANEL ASSEMBLY & INSTALLATION (BANTUL, YOGYAKARTA)
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-darkBg">
+                            CV Global Technindo
+                        </h2>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                            Electrical Engineering Technician • Jul 2024 – Nov 2024 (AutoCAD SLD, Panel LVMDP, Capacitor Bank, Genset & Terminasi Gardu)
+                        </p>
+                    </div>
+                    <span class="px-4 py-2 rounded-full bg-darkBg text-limeAccent text-xs font-semibold shrink-0 w-fit">
+                        10 Dokumentasi Proyek
+                    </span>
+                </div>
+
+                <!-- Grid Kartu 11 sampai 20 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Project Card 11: Gambar Teknik Single Line Diagram LVMDP di AutoCAD (CV Global Technindo) -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="global panel" data-title="11. Gambar Teknik Single Line Diagram LVMDP di AutoCAD 2024" onclick="openProjectModal(10)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-11.JPG" 
+                                    alt="Gambar Teknik Single Line Diagram LVMDP di AutoCAD 2024"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-11.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-sky-600">11</span> • AutoCAD SLD
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-11.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Single Line Diagram LVMDP (AutoCAD)</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Pembuatan dan pembacaan gambar teknik Single Line Diagram LVMDP serta jadwal beban panel menggunakan Autodesk AutoCAD 2024.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">AutoCAD 2024</span>
+                                    <span class="text-[10px] text-gray-400">SLD & Schedule</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">CV Global Technindo</span>
+                                    <span class="text-[10px] text-gray-400">Bantul, DIY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 12: Assembly Panel Distribusi MCCB, MCB & Busbar (CV Global Technindo) -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="global panel" data-title="12. Perakitan & Wiring Panel Distribusi MCCB, MCB & Busbar" onclick="openProjectModal(11)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-12.jpg" 
+                                    alt="Perakitan Panel Distribusi MCCB dan Busbar 3 Fasa"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-12.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-[#6ba300]">12</span> • Panel Assembly
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-12.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Perakitan Panel Distribusi & Busbar</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Pemasangan breaker utama MCCB Schneider, deretan MCB pembagi, busbar 3 fasa (R-S-T), serta terminal netral & grounding.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">MCCB & Busbar</span>
+                                    <span class="text-[10px] text-gray-400">3-Phase Distribution</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">CV Global Technindo</span>
+                                    <span class="text-[10px] text-gray-400">Bantul, DIY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 13: Instalasi & Terminasi Panel Utama LVMDP di Lapangan (CV Global Technindo) -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="global panel hv" data-title="13. Instalasi & Terminasi Kabel Feeder Panel Utama LVMDP" onclick="openProjectModal(12)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-13.jpg" 
+                                    alt="Instalasi Panel Distribusi Utama LVMDP di Lapangan"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-13.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-blue-600">13</span> • Site Installation
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-13.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Instalasi Panel Utama (LVMDP)</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Penarikan kabel feeder daya utama, penyambungan busbar R-S-T, dan pemasangan proteksi MCCB pada panel induk di lokasi proyek.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="network" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Feeder & Busbar</span>
+                                    <span class="text-[10px] text-gray-400">LVMDP Site Work</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">CV Global Technindo</span>
+                                    <span class="text-[10px] text-gray-400">Bantul, DIY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 14: Pengujian Tahanan Isolasi 1000V dengan Sanwa MG1000 (CV Global Technindo) -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="global testing panel" data-title="14. Pengujian Tahanan Isolasi Kabel & Panel dengan Sanwa MG1000" onclick="openProjectModal(13)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-14.jpg" 
+                                    alt="Pengujian Megger Sanwa MG1000 pada Panel Listrik"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-14.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-amber-600">14</span> • Megger 1000V
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-14.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Uji Tahanan Isolasi (Sanwa MG1000)</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Pengujian isolasi kabel fasa dan grounding menggunakan Digital Insulation Tester Sanwa MG1000 (1000V) dengan hasil terukur 1875 MΩ.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="gauge" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">1875 MΩ (1000V)</span>
+                                    <span class="text-[10px] text-gray-400">Sanwa MG1000</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">CV Global Technindo</span>
+                                    <span class="text-[10px] text-gray-400">Bantul, DIY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 15: Instalasi & Commissioning Genset Silent (CV Global Technindo) -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="global motor testing" data-title="15. Instalasi & Commissioning Panel Kontrol Genset Silent" onclick="openProjectModal(14)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-15.jpg" 
+                                    alt="Instalasi Baterai dan Kontrol Genset Silent HGM501"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-15.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-emerald-600">15</span> • Genset Backup
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-15.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Instalasi & Kontrol Genset Silent</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Penyambungan aki starter DC 12V, pengecekan modul kontrol Genset HGM501, emergency stop, dan keluaran daya AC 220V 50Hz.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="battery-charging" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Modul HGM501</span>
+                                    <span class="text-[10px] text-gray-400">AC 220V / DC 12V</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">CV Global Technindo</span>
+                                    <span class="text-[10px] text-gray-400">Bantul, DIY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 16: Perakitan Panel Kontrol PP-PT (CV Global Technindo) -->
+                    <article class="project-card bg-gradient-to-b from-cardGray via-[#e7f8bc] to-limeAccent/80 rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer border border-limeAccent/40" data-category="global panel motor" data-title="16. Perakitan Panel Kontrol PP-PT (Kontaktor, Relay Omron & Pilot Lamp)" onclick="openProjectModal(15)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-16.jpg" 
+                                    alt="Perakitan Panel Kontrol PP-PT dengan Relay Omron dan Pilot Lamp"
+                                    onerror="this.src='https://placehold.co/600x400/d9f99d/1e293b?text=proyek-16.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-[#5b8700]">16</span> • Panel PP-PT
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-16.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-darkBg group-hover:text-white transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Perakitan Panel Kontrol (PP-PT)</h3>
+                                <p class="text-xs sm:text-sm text-gray-700 line-clamp-2">
+                                    Pengawatan panel kontrol lengkap dengan kontaktor magnetik, thermal overload, phase failure relay Omron, selector switch, dan pilot lamp R-S-T.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-darkBg/10 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center text-darkBg shadow-2xs">
+                                    <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Kontaktor & Omron</span>
+                                    <span class="text-[10px] text-gray-700">Wiring Rapi</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center text-darkBg shadow-2xs">
+                                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">CV Global Technindo</span>
+                                    <span class="text-[10px] text-gray-700">Bantul, DIY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 17: Perakitan Rangka & Dudukan Komponen Box Panel (CV Global Technindo) -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="global panel" data-title="17. Perakitan Rangka Mekanik & Dudukan Komponen Box Panel" onclick="openProjectModal(16)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-17.jpg" 
+                                    alt="Perakitan Rangka dan Dudukan Komponen Box Panel Free Standing"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-17.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-slate-700">17</span> • Panel Enclosure
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-17.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Perakitan Rangka & Box Panel</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Pemasangan struktur rangka dalam (mounting frame), dudukan kompartemen bertingkat, dan persiapan enclosure panel free-standing.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="box" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Free-Standing Box</span>
+                                    <span class="text-[10px] text-gray-400">Mounting Frame</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">CV Global Technindo</span>
+                                    <span class="text-[10px] text-gray-400">Bantul, DIY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 18: Layout & Wiring Baseplate MCCB, Motorized Breaker & CT (CV Global Technindo) -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="global panel" data-title="18. Assembly Baseplate MCCB Utama, Motorized Breaker, CT & Busbar" onclick="openProjectModal(17)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-18.jpg" 
+                                    alt="Perakitan Baseplate MCCB Utama, Motorized Breaker dan Current Transformer"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-18.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-[#6ba300]">18</span> • Baseplate Wiring
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-18.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Wiring Baseplate MCCB & Motorized</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Perakitan komponen utama pada mounting plate meliputi MCCB 3 fasa, Motorized MCCB, 6 unit Current Transformer (CT), busbar, dan cable duct.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Motorized & CT</span>
+                                    <span class="text-[10px] text-gray-400">Busbar & Ducting</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">CV Global Technindo</span>
+                                    <span class="text-[10px] text-gray-400">Bantul, DIY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 19: Perakitan & Pengawatan Panel Capacitor Bank (CV Global Technindo) -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="global panel" data-title="19. Perakitan & Pengawatan Panel Capacitor Bank (Perbaikan Faktor Daya)" onclick="openProjectModal(18)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-19.jpg" 
+                                    alt="Perakitan Panel Capacitor Bank dan Kontaktor Kapasitor"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-19.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-indigo-600">19</span> • Capacitor Bank
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-19.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Assembly Panel Capacitor Bank</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Pemasangan unit kapasitor daya silinder bertingkat, kontaktor kapasitor, Power Factor Regulator, dan pengawatan kabel 3 fasa R-S-T.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Power Factor (Cos φ)</span>
+                                    <span class="text-[10px] text-gray-400">Capacitor Steps</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">CV Global Technindo</span>
+                                    <span class="text-[10px] text-gray-400">Bantul, DIY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 20: Instalasi & Terminasi Kabel Pada Gardu Distribusi / Trafo Outdoor (CV Global Technindo) -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="global hv panel" data-title="20. Instalasi & Terminasi Kabel Daya pada Gardu Distribusi / Kubikel Outdoor" onclick="openProjectModal(19)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-20.jpg" 
+                                    alt="Terminasi Kabel Daya pada Gardu Distribusi Outdoor"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-20.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-amber-600">20</span> • Outdoor Substation
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-20.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Terminasi Kabel Gardu Distribusi</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Penyambungan kabel feeder dan kabel grounding pada terminal box gardu distribusi/kubikel outdoor sesuai standar keselamatan K3.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Feeder & Grounding</span>
+                                    <span class="text-[10px] text-gray-400">Outdoor Enclosure</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">CV Global Technindo</span>
+                                    <span class="text-[10px] text-gray-400">Bantul, DIY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- ===================================================================== -->
+            <!-- KELOMPOK 3: PROYEK TUGAS AKHIR / SKRIPSI (FOTO 21 - 27)               -->
+            <!-- ===================================================================== -->
+            <div id="group-ta" class="mt-14 pt-10 border-t border-gray-200/80">
+                <!-- Header Pemisah Tugas Akhir -->
+                <div class="bg-darkBg text-white rounded-[1.75rem] p-6 sm:p-8 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+                    <div class="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-limeAccent/15 blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-2 text-xs font-bold text-limeAccent mb-2">
+                            <span class="w-2 h-2 rounded-full bg-limeAccent animate-pulse"></span>
+                            DOKUMENTASI 21 – 27 • PROYEK TUGAS AKHIR / SKRIPSI (POLITEKNIK NEGERI MADIUN)
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                            Perancangan Inverter Modified Sine Wave (12V DC ke 220V AC) untuk PJUTS
+                        </h2>
+                        <p class="text-xs sm:text-sm text-gray-300 mt-1">
+                            Tahapan Berurutan: Uji Sinyal Osiloskop → Integrasi Panel Surya → Pengujian Tegangan 236.6V AC → Perakitan Box → Uji Beban Lampu PJUTS
+                        </p>
+                    </div>
+                    <span class="relative z-10 px-4 py-2 rounded-full bg-limeAccent text-darkBg text-xs font-bold shrink-0 w-fit">
+                        7 Tahap Dokumentasi TA
+                    </span>
+                </div>
+
+                <!-- Grid Kartu 21 sampai 27 (Urut Kronologis Pembuatan & Pengujian Tugas Akhir) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Project Card 21: Tahap 1 - Pengujian Gelombang Sinyal PWM/Driver dengan Osiloskop -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="ta testing" data-title="21. Tahap 1 TA: Pengujian Sinyal Rangkaian Driver & Osilator dengan Osiloskop" onclick="openProjectModal(20)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-21." 
+                                    alt="Pengujian Gelombang Sinyal Osilator Inverter pada Osiloskop Tektronix"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-21.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-blue-600">21</span> • Tahap 1: Uji Sinyal
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-21.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Uji Gelombang Driver di Osiloskop</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Pengukuran bentuk gelombang kotak/PWM dan frekuensi switching rangkaian osilator inverter menggunakan Digital Oscilloscope Tektronix TBS 1052B.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Tektronix DSO</span>
+                                    <span class="text-[10px] text-gray-400">Waveform Analysis</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Tugas Akhir</span>
+                                    <span class="text-[10px] text-gray-400">PNM Madiun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 22: Tahap 2 - Integrasi Prototipe Inverter dengan Panel Surya & Baterai Lithium -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="ta panel testing" data-title="22. Tahap 2 TA: Integrasi Prototipe Inverter dengan Sistem PLTS & Baterai" onclick="openProjectModal(21)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-22.jpg" 
+                                    alt="Integrasi Prototipe Inverter dengan Solar Charge Controller dan Baterai Lithium"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-22.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-amber-600">22</span> • Tahap 2: Integrasi PLTS
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-22.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Integrasi Sistem PLTS, Baterai & SCC</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Pengujian awal konektivitas modul inverter dengan Solar Charge Controller (13.8V), MCB DC, baterai lithium, dan unit lampu LED PJUTS.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">SCC 13.8V & MCB</span>
+                                    <span class="text-[10px] text-gray-400">Baterai Lithium</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Tugas Akhir</span>
+                                    <span class="text-[10px] text-gray-400">PNM Madiun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 23: Tahap 3 - Kalibrasi & Pengukuran Gelombang Output Trafo Step-Up -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="ta testing" data-title="23. Tahap 3 TA: Pengukuran Bentuk Gelombang & Duty Cycle Output Inverter" onclick="openProjectModal(22)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-23.jpg" 
+                                    alt="Pengukuran Gelombang Modified Sine Wave pada Osiloskop Tektronix"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-23.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-purple-600">23</span> • Tahap 3: Kalibrasi
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-23.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Kalibrasi Gelombang Output Inverter</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Verifikasi karakteristik sinyal pulsa tegangan puncak (Vmax/Vmin) dan penyetelan potensiometer frekuensi pada PCB driver inverter.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Tuning Frekuensi</span>
+                                    <span class="text-[10px] text-gray-400">Modified Sine Wave</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Tugas Akhir</span>
+                                    <span class="text-[10px] text-gray-400">PNM Madiun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 24: Tahap 4 - Pengujian Tegangan Keluaran Inverter 236.6V AC di Laboratorium -->
+                    <article class="project-card bg-gradient-to-b from-cardGray via-[#e7f8bc] to-limeAccent/80 rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer border border-limeAccent/40" data-category="ta testing" data-title="24. Tahap 4 TA: Pengujian Tegangan Keluaran Trafo Step-Up 236.6V AC" onclick="openProjectModal(23)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-24.JPG" 
+                                    alt="Pengukuran Tegangan Output Inverter 236.6V AC dengan Digital Multimeter"
+                                    onerror="this.src='https://placehold.co/600x400/d9f99d/1e293b?text=proyek-24.JPG'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-[#5b8700]">24</span> • Tahap 4: Output 236.6V
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-24.JPG</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-darkBg group-hover:text-white transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Uji Tegangan Output 236.6V AC</h3>
+                                <p class="text-xs sm:text-sm text-gray-700 line-clamp-2">
+                                    Pengujian konversi tegangan 12V DC ke 220V AC melalui rangkaian PCB driver dan transformator step-up CT dengan pembacaan multimeter 236.6V AC.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-darkBg/10 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center text-darkBg shadow-2xs">
+                                    <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">236.6V AC Output</span>
+                                    <span class="text-[10px] text-gray-700">12V DC Step-Up</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center text-darkBg shadow-2xs">
+                                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Tugas Akhir</span>
+                                    <span class="text-[10px] text-gray-700">PNM Madiun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 25: Tahap 5 - Perakitan Rangkaian Inverter & Sistem Pendingin ke Dalam Box -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="ta panel" data-title="25. Tahap 5 TA: Packaging Rangkaian Inverter ke Enclosure Box & Kipas DC" onclick="openProjectModal(24)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-25.JPG" 
+                                    alt="Perakitan PCB Inverter, Trafo Step-Up dan Kipas Pendingin di Dalam Box"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-25.JPG'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-slate-700">25</span> • Tahap 5: Packaging Box
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-25.JPG</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Perakitan Box Inverter & Cooling Fan</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Penataan PCB driver, trafo step-up, kipas pendingin DC, saklar utama, stop kontak output AC, dan binding post merah-hitam di dalam box.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="box" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Enclosure & Fan</span>
+                                    <span class="text-[10px] text-gray-400">Thermal Management</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Tugas Akhir</span>
+                                    <span class="text-[10px] text-gray-400">PNM Madiun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 26: Tahap 6 - Pengujian Beban Penuh Sistem PJUTS (Lampu Menyala) -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="ta panel testing" data-title="26. Tahap 6 TA: Uji Beban Penuh Inverter pada Panel Kontrol & Lampu PJUTS" onclick="openProjectModal(25)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-26.jpg" 
+                                    alt="Pengujian Beban Lampu PJUTS Menyala Terang dengan Inverter Hasil Rancangan"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-26.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-emerald-600">26</span> • Tahap 6: Uji Beban
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-26.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Uji Beban Lampu LED PJUTS</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Pengujian operasi penuh unit box inverter yang terhubung ke panel kontrol PLTS (SCC 13.3V, MCB, terminal blok) untuk menyalakan lampu PJUTS.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Load Test Pass</span>
+                                    <span class="text-[10px] text-gray-400">Lampu PJUTS Menyala</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Tugas Akhir</span>
+                                    <span class="text-[10px] text-gray-400">PNM Madiun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 27: Tahap 7 - Implementasi Final pada Tiang Simulator PJUTS -->
+                    <article class="project-card bg-cardGray rounded-[1.75rem] p-3.5 flex flex-col justify-between group cursor-pointer" data-category="ta panel" data-title="27. Tahap 7 TA: Implementasi Final pada Simulator Tiang PJUTS" onclick="openProjectModal(26)">
+                        <div>
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gray-200">
+                                <img 
+                                    src="proyek-27.jpg" 
+                                    alt="Implementasi Final Inverter dan Panel Kontrol pada Simulator Tiang PJUTS"
+                                    onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=proyek-27.jpg'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-darkBg text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <span class="font-bold text-[#6ba300]">27</span> • Tahap 7: Hasil Akhir
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 bg-darkBg/75 text-white text-[10px] font-mono px-2 py-0.5 rounded-md">proyek-27.jpg</span>
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-darkBg flex items-center justify-center shadow-sm group-hover:bg-limeAccent transition">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                                </span>
+                            </div>
+                            <div class="px-2 pt-4 pb-3">
+                                <h3 class="font-display font-bold text-lg text-darkBg mb-1">Implementasi Tiang Simulator PJUTS</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                                    Pemasangan terintegrasi seluruh komponen (baterai, SCC, box inverter, dan lampu PJU) di dalam box panel outdoor tiang simulator PJUTS.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-2 pt-3 pb-1 border-t border-gray-200/70 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Sistem PJUTS</span>
+                                    <span class="text-[10px] text-gray-400">Full Integration</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-600 shadow-2xs">
+                                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <span class="font-bold text-darkBg block">Tugas Akhir</span>
+                                    <span class="text-[10px] text-gray-400">PNM Madiun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK EXPERIENCE & EDUCATION TIMELINE SECTION -->
+        <section id="pengalaman" class="max-w-7xl mx-auto px-4 sm:px-8 py-10 w-full">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold text-gray-600 mb-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-limeAccent"></span>
+                        Rekam Jejak Profesional & Akademik
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-darkBg">Pengalaman Kerja & Pendidikan</h2>
+                </div>
+                <span class="text-xs font-medium text-gray-500 bg-cardGray px-4 py-2 rounded-full">
+                    Magetan, Jawa Timur • Bersedia Penempatan Seluruh Indonesia
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Experience 1: PT Baoshuo Taman Industry Investment Group -->
+                <div class="bg-cardGray rounded-[1.75rem] p-6 flex flex-col justify-between border border-gray-200/60">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-limeAccent text-darkBg text-xs font-bold">Nov 2025 – Mei 2026</span>
+                            <span class="text-xs text-gray-500 font-medium">Morowali, Sulteng</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-darkBg leading-snug">Electrical Maintenance Technician – Power Plant</h3>
+                        <p class="text-xs font-semibold text-[#5b8700] mt-1 mb-4">PT Baoshuo Taman Industry Investment Group</p>
+                        <ul class="text-xs text-gray-600 space-y-2 leading-relaxed list-disc pl-4">
+                            <li>Preventive & corrective maintenance motor 3 fasa, generator, transformator, dan panel distribusi.</li>
+                            <li>Inspeksi dan pemeliharaan panel 10 kV serta <strong>GIS 220 kV</strong> sesuai standar K3.</li>
+                            <li>Pengujian tahanan isolasi menggunakan <strong>Megger</strong> & inspeksi carbon brush generator.</li>
+                            <li>Instalasi, penarikan, serta terminasi kabel <strong>1 kV dan 10 kV</strong> beserta grounding system.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-gray-200/70 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-white text-[11px] font-medium text-darkBg">GIS 220 kV</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white text-[11px] font-medium text-darkBg">Panel 10 kV</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white text-[11px] font-medium text-darkBg">Megger</span>
+                    </div>
+                </div>
+
+                <!-- Experience 2: CV Global Technindo -->
+                <div class="bg-cardGray rounded-[1.75rem] p-6 flex flex-col justify-between border border-gray-200/60">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-white text-darkBg text-xs font-bold shadow-2xs">Jul 2024 – Nov 2024</span>
+                            <span class="text-xs text-gray-500 font-medium">Bantul, DIY</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-darkBg leading-snug">Electrical Engineering Technician</h3>
+                        <p class="text-xs font-semibold text-gray-600 mt-1 mb-4">CV Global Technindo</p>
+                        <ul class="text-xs text-gray-600 space-y-2 leading-relaxed list-disc pl-4">
+                            <li>Assembly dan wiring panel listrik berdasarkan interpretasi <strong>wiring diagram</strong> teknis.</li>
+                            <li>Instalasi dan relokasi jaringan listrik lapangan, penarikan kabel, serta koneksi rangkaian.</li>
+                            <li>Preventive maintenance dan pemeriksaan kelayakan komponen instalasi elektrikal.</li>
+                            <li>Electrical testing dan troubleshooting menggunakan Digital Multimeter untuk verifikasi kontinuitas.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-gray-200/70 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-white text-[11px] font-medium text-darkBg">Panel Assembly</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white text-[11px] font-medium text-darkBg">Wiring Diagram</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white text-[11px] font-medium text-darkBg">Multimeter</span>
+                    </div>
+                </div>
+
+                <!-- Education: Politeknik Negeri Madiun -->
+                <div class="bg-darkBg text-white rounded-[1.75rem] p-6 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -bottom-12 -right-12 w-40 h-40 rounded-full bg-limeAccent/15 blur-2xl pointer-events-none"></div>
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-limeAccent text-darkBg text-xs font-bold">2022 – 2025</span>
+                            <span class="text-xs text-gray-400 font-medium">Pendidikan Tinggi</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white leading-snug">D-3 Teknik Listrik</h3>
+                        <p class="text-xs font-semibold text-limeAccent mt-1 mb-4">Politeknik Negeri Madiun</p>
+                        <div class="bg-white/10 rounded-2xl p-3.5 mb-3">
+                            <span class="text-[11px] uppercase tracking-wider text-limeAccent font-bold block mb-1">Tugas Akhir / Skripsi</span>
+                            <p class="text-xs text-gray-200 leading-relaxed">
+                                <strong>Perancangan Inverter Modified Sine Wave (12V DC ke 220V AC 50Hz)</strong> untuk Pengujian Lampu PJUTS, dilengkapi proteksi overcurrent & overvoltage serta single line diagram.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-gray-200">Proteksi Tenaga Listrik</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-gray-200">AutoCAD</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-gray-200">K3 Listrik</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS & TECHNICAL SKILLS SECTION (TEMPAT SERTIFIKAT & KEAHLIAN) -->
+        <section id="keahlian" class="max-w-7xl mx-auto px-4 sm:px-8 py-6 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Certifications (Left 5 Cols) -->
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <div onclick="openCertModal('sertifikat-esdm.jpg', 'Sertifikat Kompetensi Instalasi Tenaga Listrik — Kementerian ESDM (2025)')" class="bg-cardGray rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start gap-4 border border-limeAccent/50 cursor-pointer group hover:shadow-md transition">
+                        <div class="relative w-full sm:w-28 h-28 sm:h-24 rounded-xl overflow-hidden bg-white shrink-0 border border-gray-200">
+                            <img 
+                                src="sertifikat-esdm.JPG" 
+                                alt="Sertifikat ESDM" 
+                                onerror="this.src='https://placehold.co/400x300/e2e8f0/1e293b?text=sertifikat-esdm.jpg'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                            >
+                            <span class="absolute bottom-1 right-1 bg-darkBg/80 text-white text-[9px] font-mono px-1.5 py-0.5 rounded">sertifikat-esdm.jpg</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="font-display font-bold text-sm text-darkBg group-hover:text-[#5b8700] transition">Sertifikat Kompetensi Instalasi Tenaga Listrik</h4>
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-gray-400 group-hover:text-darkBg shrink-0 mt-0.5"></i>
+                            </div>
+                            <p class="text-xs font-semibold text-[#5b8700] mt-0.5">Kementerian ESDM • 2025</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Instalasi, pemeriksaan, pengujian, pemeliharaan sistem tenaga listrik & K3. <span class="underline text-darkBg font-medium">Klik lihat foto</span></p>
+                        </div>
+                    </div>
+
+                    <div onclick="openCertModal('sertifikat-btiig.jpg', 'Sertifikat Kompetensi Elektrik (Predikat Sangat Baik) — PT BTIIG (2026)')" class="bg-cardGray rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start gap-4 border border-gray-200/70 cursor-pointer group hover:shadow-md transition">
+                        <div class="relative w-full sm:w-28 h-28 sm:h-24 rounded-xl overflow-hidden bg-white shrink-0 border border-gray-200">
+                            <img 
+                                src="sertifikat-btiig.JPG" 
+                                alt="Sertifikat PT BTIIG" 
+                                onerror="this.src='https://placehold.co/400x300/e2e8f0/1e293b?text=sertifikat-btiig.JPG'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                            >
+                            <span class="absolute bottom-1 right-1 bg-darkBg/80 text-white text-[9px] font-mono px-1.5 py-0.5 rounded">sertifikat-btiig.JPG</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="font-display font-bold text-sm text-darkBg group-hover:text-[#5b8700] transition">Sertifikat Kompetensi Elektrik (Sangat Baik)</h4>
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-gray-400 group-hover:text-darkBg shrink-0 mt-0.5"></i>
+                            </div>
+                            <p class="text-xs font-semibold text-gray-600 mt-0.5">PT Baoshuo Taman Industry • 2026</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Pemeliharaan motor 3 fasa, generator, transformator, pengujian Megger & kabel LV/MV. <span class="underline text-darkBg font-medium">Klik lihat foto</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical & Soft Skills Tags (Right 7 Cols) -->
+                <div class="lg:col-span-7 bg-cardGray rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-display font-bold text-base text-darkBg mb-3 flex items-center gap-2">
+                            <i data-lucide="wrench" class="w-4 h-4 text-[#5b8700]"></i>
+                            Kompetensi Teknis & Alat Ukur
+                        </h4>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="px-3 py-1.5 rounded-full bg-white text-xs font-medium text-darkBg shadow-2xs">Preventive & Corrective Maintenance</span>
+                            <span class="px-3 py-1.5 rounded-full bg-white text-xs font-medium text-darkBg shadow-2xs">Power Distribution (1 kV – 220 kV)</span>
+                            <span class="px-3 py-1.5 rounded-full bg-white text-xs font-medium text-darkBg shadow-2xs">Electrical Troubleshooting</span>
+                            <span class="px-3 py-1.5 rounded-full bg-white text-xs font-medium text-darkBg shadow-2xs">Megger Insulation Tester</span>
+                            <span class="px-3 py-1.5 rounded-full bg-white text-xs font-medium text-darkBg shadow-2xs">Digital Multimeter</span>
+                            <span class="px-3 py-1.5 rounded-full bg-white text-xs font-medium text-darkBg shadow-2xs">Panel Assembly & Wiring</span>
+                            <span class="px-3 py-1.5 rounded-full bg-white text-xs font-medium text-darkBg shadow-2xs">3-Phase Motor & Generator</span>
+                            <span class="px-3 py-1.5 rounded-full bg-white text-xs font-medium text-darkBg shadow-2xs">Grounding System</span>
+                            <span class="px-3 py-1.5 rounded-full bg-white text-xs font-medium text-darkBg shadow-2xs">Wiring Diagram & AutoCAD</span>
+                            <span class="px-3 py-1.5 rounded-full bg-white text-xs font-medium text-darkBg shadow-2xs">K3 Ketenagalistrikan</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-gray-200/80">
+                        <span class="text-xs font-semibold text-gray-500 block mb-2">Soft Skills & Etos Kerja:</span>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            Safety Awareness • Attention to Detail • Problem Solving • Critical Thinking • Teamwork • Koordinasi Lapangan • Disiplin & Bertanggung Jawab
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CTA BANNER SECTION -->
+        <section id="kontak" class="max-w-7xl mx-auto px-4 sm:px-8 py-10 w-full">
+            <div class="relative rounded-[2.25rem] overflow-hidden min-h-[280px] sm:min-h-[320px] flex items-center shadow-md">
+                <!-- Field Work Background Image -->
+                <img 
+                    src="banner-tim.png.JPG" 
+                    alt="Tim Electrical Maintenance di Lapangan"
+                    onerror="this.src='https://placehold.co/1400x450/1e293b/C6F45E?text=banner-tim.png'"
+                    class="absolute inset-0 w-full h-full object-cover object-center"
+                >
+                <!-- Left-to-Right Soft Light Gradient Overlay for High Readability -->
+                <div class="absolute inset-0 bg-gradient-to-r from-[#F4F5F6] via-[#F4F5F6]/94 to-[#F4F5F6]/30 sm:w-4/5"></div>
+
+                <!-- Banner Content -->
+                <div class="relative z-10 px-6 sm:px-12 py-10 max-w-xl">
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold text-gray-600 mb-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-limeAccent"></span>
+                        Siap Berkontribusi di Industri Anda
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-darkBg tracking-tight mb-3">
+                        Butuh Teknisi Elektrikal?
+                    </h2>
+                    <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-7 max-w-md">
+                        Tertarik berkarier sebagai <strong>Electrical Technician</strong> atau <strong>Electrical Maintenance Technician</strong> di sektor Power Plant, Smelter, Pertambangan, maupun Manufaktur.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="https://www.linkedin.com/in/syifa-ayatulloh" target="_blank" rel="noopener noreferrer" class="bg-darkBg hover:bg-gray-800 text-white text-sm font-semibold px-5 py-3.5 rounded-full inline-flex items-center gap-2 transition shadow">
+                            <i data-lucide="linkedin" class="w-4 h-4 text-limeAccent"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="mailto:syifaayt@gmail.com" class="bg-white/95 hover:bg-white text-darkBg text-sm font-semibold px-5 py-3.5 rounded-full inline-flex items-center gap-2 transition shadow-xs">
+                            <i data-lucide="mail" class="w-4 h-4 text-rose-500"></i>
+                            <span>Email</span>
+                        </a>
+                        <a href="https://wa.me/628384023582" target="_blank" rel="noopener noreferrer" class="bg-limeAccent hover:bg-limeHover text-darkBg text-sm font-bold px-5 py-3.5 rounded-full inline-flex items-center gap-2 transition shadow-xs">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-darkBg"></i>
+                            <span>(+62) 838-4023-582</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Decorative Badge -->
+                <div class="hidden lg:flex relative z-10 ml-auto mr-12 items-center justify-center">
+                    <div class="px-6 py-4 rounded-full border border-white/40 bg-darkBg/65 backdrop-blur-md text-white text-center shadow-lg">
+                        <span class="block font-display font-bold text-xs tracking-widest uppercase">Prioritas Utama</span>
+                        <span class="block font-display font-extrabold text-sm tracking-wider uppercase text-limeAccent">Safety & Reliability</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DARK FOOTER & METRICS BAR -->
+        <footer class="mt-auto bg-darkBg text-white relative overflow-hidden">
+            <!-- Subtle Green Glow Wave Decoration on Bottom Right -->
+            <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-limeAccent/15 blur-3xl pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 lg:py-16 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- Left Heading -->
+                    <div class="lg:col-span-4">
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl leading-tight text-white">
+                            Kualifikasi<br>teknis teruji
+                        </h3>
+                    </div>
+
+                    <!-- Center Metrics -->
+                    <div class="lg:col-span-8 grid grid-cols-3 gap-4 sm:gap-8">
+                        <div>
+                            <span class="block font-display font-extrabold text-2xl sm:text-4xl text-white">220 kV</span>
+                            <span class="text-xs text-gray-400 mt-1 block leading-snug">sistem distribusi &<br>GIS power plant</span>
+                        </div>
+                        <div>
+                            <span class="block font-display font-extrabold text-2xl sm:text-4xl text-white">10 kV</span>
+                            <span class="text-xs text-gray-400 mt-1 block leading-snug">terminasi kabel &<br>pemeliharaan panel</span>
+                        </div>
+                        <div>
+                            <span class="block font-display font-extrabold text-2xl sm:text-4xl text-white">ESDM</span>
+                            <span class="text-xs text-gray-400 mt-1 block leading-snug">sertifikasi kompetensi<br>instalasi listrik</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Bottom Copyright & Contact Info -->
+                <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+                    <p>&copy; 2026 Syifa Ayatulloh — Magetan, Jawa Timur.</p>
+                    <div class="flex flex-wrap items-center justify-center gap-5">
+                        <a href="mailto:syifaayt@gmail.com" class="hover:text-limeAccent transition">syifaayt@gmail.com</a>
+                        <a href="tel:+628384023582" class="hover:text-limeAccent transition">(+62) 838-4023-582</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- MODAL DETAIL PROYEK / AKTIVITAS LAPANGAN (Mendukung Video & Gambar) -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all">
+            <div class="relative h-64 sm:h-80 bg-slate-900">
+                <video id="modalVideo" controls autoplay loop muted playsinline class="w-full h-full object-contain hidden"></video>
+                <img id="modalImg" src="" alt="Preview Pekerjaan" class="w-full h-full object-cover hidden">
+                <button onclick="closeProjectModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-darkBg flex items-center justify-center shadow">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span id="modalBadge" class="absolute top-4 left-4 z-10 bg-limeAccent text-darkBg text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
+                    Kategori
+                </span>
+            </div>
+            <div class="p-6 sm:p-8">
+                <h3 id="modalTitle" class="font-display font-extrabold text-2xl text-darkBg mb-2">Judul Pekerjaan</h3>
+                <p id="modalDesc" class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6">
+                    Deskripsi lengkap pekerjaan akan tampil di sini.
+                </p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-cardGray mb-6 text-xs">
+                    <div>
+                        <span class="text-gray-400 block">Posisi / Peran</span>
+                        <span id="modalRole" class="font-bold text-darkBg mt-0.5 block">Electrical Maintenance</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-400 block">Spesifikasi / Alat</span>
+                        <span id="modalImpact" class="font-bold text-darkBg mt-0.5 block">10 kV / Megger</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-400 block">Lokasi / Instansi</span>
+                        <span id="modalYear" class="font-bold text-darkBg mt-0.5 block">PT BTIIG</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-end gap-3">
+                    <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-full text-sm font-medium text-gray-600 hover:bg-gray-100">Tutup</button>
+                    <button onclick="closeProjectModal(); openContactModal();" class="px-6 py-2.5 rounded-full bg-darkBg text-white text-sm font-medium hover:bg-gray-800 inline-flex items-center gap-2">
+                        <span>Hubungi Kandidat</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-limeAccent"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KONTAK / REKRUTMEN (Langsung Menampilkan Kontak Email & WhatsApp) -->
+    <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeContactModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cardGray hover:bg-gray-200 text-darkBg flex items-center justify-center">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-gray-600 mb-2">
+                <span class="w-2 h-2 rounded-full bg-limeAccent"></span>
+                Kontak Langsung — Syifa Ayatulloh
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-darkBg mb-2">Hubungi Saya</h3>
+            <p class="text-gray-500 text-sm mb-5">Silakan hubungi langsung melalui WhatsApp atau Email untuk undangan wawancara maupun diskusi teknis.</p>
+
+            <!-- Direct Contact Action Cards (WhatsApp & Email) -->
+            <div class="space-y-3">
+                <a href="https://wa.me/628384023582" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-limeAccent/35 hover:bg-limeAccent/60 border border-limeAccent transition group">
+                    <div class="flex items-center gap-3.5">
+                        <span class="w-11 h-11 rounded-xl bg-darkBg text-limeAccent flex items-center justify-center shrink-0">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-semibold text-gray-600 block">WhatsApp / Telepon</span>
+                            <span class="font-display font-bold text-base text-darkBg">(+62) 838-4023-582</span>
+                        </div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-5 h-5 text-darkBg group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </a>
+
+                <a href="mailto:syifaayt@gmail.com" class="flex items-center justify-between p-4 rounded-2xl bg-cardGray hover:bg-gray-200/80 border border-gray-200/80 transition group">
+                    <div class="flex items-center gap-3.5">
+                        <span class="w-11 h-11 rounded-xl bg-white text-rose-500 flex items-center justify-center shrink-0 shadow-2xs">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-semibold text-gray-500 block">Email Resmi</span>
+                            <span class="font-display font-bold text-base text-darkBg">syifaayt@gmail.com</span>
+                        </div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-5 h-5 text-darkBg group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </a>
+
+                <a href="https://www.linkedin.com/in/syifa-ayatulloh" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-cardGray hover:bg-gray-200/80 border border-gray-200/80 transition group">
+                    <div class="flex items-center gap-3.5">
+                        <span class="w-11 h-11 rounded-xl bg-white text-[#0a66c2] flex items-center justify-center shrink-0 shadow-2xs">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-semibold text-gray-500 block">LinkedIn Profile</span>
+                            <span class="font-display font-bold text-sm text-darkBg">Syifa Ayatulloh</span>
+                        </div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-5 h-5 text-darkBg group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </a>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                <span>Domisili: <strong class="text-darkBg">Magetan, Jawa Timur</strong></span>
+                <button onclick="closeContactModal()" class="font-semibold text-darkBg hover:underline">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL RINGKASAN PROFIL / CV -->
+    <div id="showreelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-darkBg rounded-3xl max-w-2xl w-full p-6 sm:p-8 text-white relative border border-white/15">
+            <div class="flex items-center justify-between mb-5">
+                <span class="font-display font-bold text-base flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-limeAccent"></span>
+                    Ringkasan Profil — Syifa Ayatulloh
+                </span>
+                <button onclick="closeShowreelModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-6 bg-white/5 rounded-2xl p-5 border border-white/10">
+                <img 
+                    src="foto-profil.png" 
+                    alt="Syifa Ayatulloh" 
+                    onerror="this.src='https://placehold.co/200x240/1e293b/ffffff?text=foto-profil.png'"
+                    class="w-28 h-36 rounded-2xl object-cover object-top bg-white shrink-0 border-2 border-limeAccent"
+                >
+                <div class="text-left">
+                    <h4 class="font-display font-bold text-xl text-white">Syifa Ayatulloh</h4>
+                    <p class="text-xs text-limeAccent font-semibold mt-0.5 mb-3">Electrical Maintenance | Power Plant | Troubleshooting</p>
+                    <p class="text-xs text-gray-300 leading-relaxed mb-4">
+                        Lulusan D3 Teknik Listrik Politeknik Negeri Madiun dengan pengalaman menangani pemeliharaan 5 kategori peralatan utama (motor 3 fasa, generator, transformator, panel distribusi, dan GIS) hingga tegangan 220 kV serta instalasi kabel 1 kV & 10 kV.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full bg-limeAccent/20 text-limeAccent text-[11px] font-semibold">Sertifikasi ESDM</span>
+                        <span class="px-3 py-1 rounded-full bg-white/10 text-gray-200 text-[11px] font-semibold">Sertifikasi PT BTIIG</span>
+                        <span class="px-3 py-1 rounded-full bg-white/10 text-gray-200 text-[11px] font-semibold">AutoCAD & Megger</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5 flex justify-end gap-3">
+                <button onclick="closeShowreelModal()" class="px-5 py-2.5 rounded-full text-xs font-medium text-gray-300 hover:bg-white/10 transition">Tutup</button>
+                <a href="CV-SERTIFIKAT-SYIFA AYATULLOH.pdf" download class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Unduh CV PDF</span>
+                </a>
+                <button onclick="closeShowreelModal(); openContactModal();" class="px-5 py-2.5 rounded-full bg-limeAccent hover:bg-limeHover text-darkBg text-xs font-bold transition">Hubungi Syifa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PRATINJAU FOTO SERTIFIKAT -->
+    <div id="certModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+                <h4 id="certModalTitle" class="font-display font-bold text-sm sm:text-base text-darkBg pr-4">Pratinjau Sertifikat</h4>
+                <button onclick="closeCertModal()" class="w-9 h-9 rounded-full bg-cardGray hover:bg-gray-200 text-darkBg flex items-center justify-center shrink-0">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="bg-slate-900 p-4 flex items-center justify-center max-h-[75vh] overflow-auto">
+                <img id="certModalImg" src="" alt="Foto Sertifikat" class="max-w-full max-h-[68vh] object-contain rounded-xl shadow-lg">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inisialisasi Lucide Icons
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+        // Data Detail Dokumentasi Lapangan & Proyek untuk Modal (Urut 01 - 16)
+        const projectsData = [
+            {
+                title: "01. Mobilisasi & Penempatan Kubikel Panel Switchgear",
+                category: "PT Baoshuo Taman Industry Investment Group",
+                type: "video",
+                src: "proyek-1.mp4",
+                fallbackImg: "proyek-1.jpg",
+                desc: "Melaksanakan pemindahan dan penempatan unit kubikel panel distribusi menggunakan hand pallet di ruang switchgear pembangkit listrik dengan koordinasi tim dan penerapan standar keselamatan kerja (K3).",
+                role: "Electrical Maintenance Technician",
+                impact: "MV Switchgear Positioning",
+                year: "PT Baoshuo Taman Industry (2025–2026)"
+            },
+            {
+                title: "02. Penarikan & Penggelaran Kabel Daya 1–10 kV",
+                category: "PT Baoshuo Taman Industry Investment Group",
+                type: "video",
+                src: "proyek-2.mp4",
+                fallbackImg: "proyek-2.jpg",
+                desc: "Melaksanakan penarikan, penggelaran, dan penataan jalur kabel daya tegangan rendah dan menengah (1 kV – 10 kV) berpenampang besar untuk mendukung sistem distribusi tenaga listrik industri.",
+                role: "Electrical Maintenance Technician",
+                impact: "Kabel Daya 1 kV – 10 kV",
+                year: "PT Baoshuo Taman Industry (2025–2026)"
+            },
+            {
+                title: "03. Terminasi Kabel Tegangan Menengah 10 kV pada Kubikel",
+                category: "PT Baoshuo Taman Industry Investment Group",
+                type: "video",
+                src: "proyek-3.mp4",
+                fallbackImg: "proyek-3.jpg",
+                desc: "Mengerjakan terminasi kabel tegangan menengah 10 kV 3 fasa (R-S-T) di dalam kubikel switchgear, mencakup pemasangan isolasi heat-shrink, sepatu kabel (cable lug), serta pentanahan (grounding) selubung kabel.",
+                role: "Electrical Maintenance Technician",
+                impact: "10 kV Heat-Shrink Termination",
+                year: "PT Baoshuo Taman Industry (2025–2026)"
+            },
+            {
+                title: "04. Overhaul, Pembongkaran & Pembersihan Motor Listrik",
+                category: "PT Baoshuo Taman Industry Investment Group",
+                type: "video",
+                src: "proyek-4.mp4",
+                fallbackImg: "proyek-4.jpg",
+                desc: "Melakukan pembongkaran unit motor listrik, pembersihan kumparan stator menggunakan cairan contact cleaner khusus elektrikal, pemeriksaan kondisi rotor dan bearing, serta perakitan kembali untuk memulihkan kinerja motor.",
+                role: "Electrical Maintenance Technician",
+                impact: "Overhaul Stator & Rotor",
+                year: "PT Baoshuo Taman Industry (2025–2026)"
+            },
+            {
+                title: "05. Pengujian Internal Resistance & Tegangan Battery Bank DC",
+                category: "PT Baoshuo Taman Industry Investment Group",
+                type: "video",
+                src: "proyek-5.mp4",
+                fallbackImg: "proyek-5.jpg",
+                desc: "Melakukan pengujian berkala pada sistem Battery Bank DC sebagai sumber daya cadangan proteksi dan kontrol gardu/pembangkit menggunakan Battery Internal Resistance Tester (terukur tegangan sel 2.25V dan resistansi internal 0.289 mΩ).",
+                role: "Electrical Maintenance Technician",
+                impact: "2.25V / 0.289 mΩ Battery Tester",
+                year: "PT Baoshuo Taman Industry (2025–2026)"
+            },
+            {
+                title: "06. Inspeksi & Pemasangan Motor Listrik 3 Fasa (WEG)",
+                category: "PT Baoshuo Taman Industry Investment Group",
+                type: "video",
+                src: "proyek-6.mp4",
+                fallbackImg: "proyek-6.jpg",
+                desc: "Melaksanakan inspeksi fisik, pengecekan kelancaran putaran poros (shaft), verifikasi nameplate, dan persiapan pemasangan unit motor induksi 3 fasa WEG sebelum penyambungan kabel daya.",
+                role: "Electrical Maintenance Technician",
+                impact: "Motor Induksi 3 Fasa WEG",
+                year: "PT Baoshuo Taman Industry (2025–2026)"
+            },
+            {
+                title: "07. Rigging & Pemasangan Motor Pompa Kapasitas Besar",
+                category: "PT Baoshuo Taman Industry Investment Group",
+                type: "video",
+                src: "proyek-7.mp4",
+                fallbackImg: "proyek-7.jpg",
+                desc: "Berpartisipasi dalam pekerjaan pengangkatan menggunakan chain block (rigging) dan pemasangan motor pompa berkapasitas besar di area pembangkit secara presisi dan aman sesuai prosedur K3.",
+                role: "Electrical Maintenance Technician",
+                impact: "Chain Block Rigging & Alignment",
+                year: "PT Baoshuo Taman Industry (2025–2026)"
+            },
+            {
+                title: "08. Pengujian Tahanan Isolasi (Megger Test) Kubikel & Kabel",
+                category: "PT Baoshuo Taman Industry Investment Group",
+                type: "video",
+                src: "proyek-8.mp4",
+                fallbackImg: "proyek-8.jpg",
+                desc: "Melaksanakan pengujian tahanan isolasi menggunakan Digital Insulation Tester (Megger) pada peralatan tegangan menengah dengan hasil pengukuran > 9.99 GΩ untuk memastikan keamanan isolasi sebelum pengoperasian.",
+                role: "Electrical Maintenance Technician",
+                impact: "Digital Megger (> 9.99 GΩ)",
+                year: "PT Baoshuo Taman Industry (2025–2026)"
+            },
+            {
+                title: "09. Wiring Rangkaian Kontrol Hoist Crane (Kontaktor & Pendant)",
+                category: "PT Baoshuo Taman Industry Investment Group",
+                type: "video",
+                src: "proyek-9.mp4",
+                fallbackImg: "proyek-9.jpg",
+                desc: "Merakit dan menguji rangkaian kontrol hoist/crane yang terdiri dari 4 kontaktor magnetik Schneider Electric (interlock arah gerak), trafo step-down kontrol, MCB proteksi, serta saklar tekan pendant dengan tombol emergency stop.",
+                role: "Electrical Maintenance Technician",
+                impact: "4 Kontaktor & Pendant Hoist",
+                year: "PT Baoshuo Taman Industry (2025–2026)"
+            },
+            {
+                title: "10. Inspeksi Terminal Blok & Troubleshooting Panel Kontrol",
+                category: "PT Baoshuo Taman Industry Investment Group",
+                type: "video",
+                src: "proyek-10.mp4",
+                fallbackImg: "proyek-10.jpg",
+                desc: "Melakukan pemeriksaan kekencangan koneksi pada terminal blok (TB), verifikasi pelabelan kabel (wire numbering), dan pengujian rangkaian kontrol menggunakan tespen/multimeter sesuai gambar wiring diagram.",
+                role: "Electrical Maintenance Technician",
+                impact: "Terminal Block & Wire Check",
+                year: "PT Baoshuo Taman Industry (2025–2026)"
+            },
+            {
+                title: "11. Single Line Diagram & Wiring Diagram LVMDP (AutoCAD)",
+                category: "CV Global Technindo",
+                type: "image",
+                src: "proyek-11.jpg",
+                desc: "Membuat dan menginterpretasikan gambar teknik kelistrikan berupa Single Line Diagram (SLD) LVMDP serta jadwal pembagian beban panel menggunakan Autodesk AutoCAD 2024 sebagai panduan perakitan di workshop dan lapangan.",
+                role: "Electrical Engineering Technician",
+                impact: "Autodesk AutoCAD 2024",
+                year: "CV Global Technindo — Bantul (2024)"
+            },
+            {
+                title: "12. Perakitan & Wiring Panel Distribusi MCCB, MCB & Busbar",
+                category: "CV Global Technindo",
+                type: "image",
+                src: "proyek-12.jpg",
+                desc: "Melaksanakan assembly dan wiring panel distribusi 3 fasa meliputi pemasangan MCCB Schneider Electric, deretan MCB pembagi, busbar tembaga berisolasi (R-S-T), terminal netral & grounding, serta pemeriksaan kerapian pengawatan.",
+                role: "Electrical Engineering Technician",
+                impact: "MCCB, MCB & Busbar 3 Fasa",
+                year: "CV Global Technindo — Bantul (2024)"
+            },
+            {
+                title: "13. Instalasi & Terminasi Kabel Feeder Panel Utama (LVMDP)",
+                category: "CV Global Technindo",
+                type: "image",
+                src: "proyek-13.jpg",
+                desc: "Menangani pekerjaan instalasi dan relokasi jaringan listrik di lapangan, mencakup penarikan kabel feeder utama, terminasi ke busbar 3 fasa (merah-kuning-hitam), pemasangan MCCB utama, dan pengecekan kekencangan baut.",
+                role: "Electrical Engineering Technician",
+                impact: "LVMDP & Feeder Cable",
+                year: "CV Global Technindo — Bantul (2024)"
+            },
+            {
+                title: "14. Uji Tahanan Isolasi 1000V dengan Digital Megger Sanwa MG1000",
+                category: "CV Global Technindo",
+                type: "image",
+                src: "proyek-14.jpg",
+                desc: "Melaksanakan electrical testing sebelum pemberian tegangan menggunakan Digital Insulation Tester Sanwa MG1000 pada skala uji 1000V dengan hasil pengukuran tahanan isolasi sebesar 1875 MΩ (aman & layak operasi).",
+                role: "Electrical Engineering Technician",
+                impact: "1875 MΩ @ 1000V (Sanwa MG1000)",
+                year: "CV Global Technindo — Bantul (2024)"
+            },
+            {
+                title: "15. Instalasi & Commissioning Panel Kontrol Genset Silent",
+                category: "CV Global Technindo",
+                type: "image",
+                src: "proyek-15.jpg",
+                desc: "Melaksanakan penyambungan sistem kelistrikan DC 12V aki starter, pengecekan modul kontrol Genset HGM501, pengujian fungsi proteksi tombol Emergency Stop, serta verifikasi keluaran daya AC 220V 50Hz.",
+                role: "Electrical Engineering Technician",
+                impact: "Genset Controller HGM501",
+                year: "CV Global Technindo — Bantul (2024)"
+            },
+            {
+                title: "16. Perakitan Panel Kontrol PP-PT (Kontaktor, Relay Omron & Pilot Lamp)",
+                category: "CV Global Technindo",
+                type: "image",
+                src: "proyek-16.jpg",
+                desc: "Merakit panel kontrol daya dan penerangan (PP-PT) lengkap dengan kontaktor magnetik, thermal overload relay, phase failure relay Omron, pengawatan kabel rapi di dalam cable duct, selector switch, serta pilot lamp indikator R-S-T.",
+                role: "Electrical Engineering Technician",
+                impact: "Kontaktor, Overload & Relay Omron",
+                year: "CV Global Technindo — Bantul (2024)"
+            },
+            {
+                title: "17. Perakitan Rangka Mekanik & Dudukan Komponen Box Panel",
+                category: "CV Global Technindo",
+                type: "image",
+                src: "proyek-17.jpg",
+                desc: "Menyiapkan dan merakit struktur rangka dalam (mounting frame) serta dudukan kompartemen bertingkat pada box panel free-standing sebelum proses pemasangan busbar dan komponen kelistrikan.",
+                role: "Electrical Engineering Technician",
+                impact: "Free-Standing Panel Enclosure",
+                year: "CV Global Technindo — Bantul (2024)"
+            },
+            {
+                title: "18. Assembly Baseplate MCCB Utama, Motorized Breaker, CT & Busbar",
+                category: "CV Global Technindo",
+                type: "image",
+                src: "proyek-18.jpg",
+                desc: "Melaksanakan perakitan komponen utama di atas mounting plate meliputi MCCB utama 3 fasa, Motorized MCCB (remote operation), 6 unit Current Transformer (CT) metering, penyambungan busbar tembaga berisolasi (R-S-T), terminal netral/grounding, serta penataan jalur kabel di dalam cable duct.",
+                role: "Electrical Engineering Technician",
+                impact: "MCCB, Motorized Breaker & 6x CT",
+                year: "CV Global Technindo — Bantul (2024)"
+            },
+            {
+                title: "19. Perakitan & Pengawatan Panel Capacitor Bank (Perbaikan Faktor Daya)",
+                category: "CV Global Technindo",
+                type: "image",
+                src: "proyek-19.jpg",
+                desc: "Melaksanakan assembly dan wiring panel Capacitor Bank bertingkat untuk perbaikan faktor daya (Cos φ) jaringan industri, mencakup pemasangan unit kapasitor daya silinder, kontaktor khusus kapasitor, Power Factor Regulator di pintu panel, serta pengawatan kabel daya 3 fasa bersepatu kabel (R-S-T).",
+                role: "Electrical Engineering Technician",
+                impact: "Capacitor Bank & Power Factor Control",
+                year: "CV Global Technindo — Bantul (2024)"
+            },
+            {
+                title: "20. Instalasi & Terminasi Kabel Daya pada Gardu Distribusi Outdoor",
+                category: "CV Global Technindo",
+                type: "image",
+                src: "proyek-20.jpg",
+                desc: "Menangani pekerjaan instalasi lapangan berupa penarikan dan terminasi kabel daya feeder serta kabel pentanahan (grounding) pada kompartemen gardu distribusi / kubikel outdoor dengan menerapkan prosedur keselamatan kerja (K3).",
+                role: "Electrical Engineering Technician",
+                impact: "Terminasi Kabel Feeder & Grounding",
+                year: "CV Global Technindo — Bantul (2024)"
+            },
+            {
+                title: "21. Tahap 1 TA: Pengujian Gelombang Sinyal Driver dengan Osiloskop",
+                category: "Tugas Akhir — Politeknik Negeri Madiun",
+                type: "image",
+                src: "proyek-21.jpg",
+                desc: "Tahap awal perancangan rangkaian osilator dan driver MOSFET inverter: mengukur bentuk gelombang switching, frekuensi kerja, dan duty cycle menggunakan Digital Storage Oscilloscope Tektronix TBS 1052B-EDU.",
+                role: "Perancang & Peneliti Tugas Akhir",
+                impact: "Tektronix TBS 1052B Oscilloscope",
+                year: "Politeknik Negeri Madiun (2025)"
+            },
+            {
+                title: "22. Tahap 2 TA: Integrasi Prototipe Inverter dengan Sistem PLTS & Baterai",
+                category: "Tugas Akhir — Politeknik Negeri Madiun",
+                type: "image",
+                src: "proyek-22.jpg",
+                desc: "Pengujian integrasi prototipe open-frame inverter dengan Solar Charge Controller (13.8V), MCB DC pengaman, baterai lithium, serta beban lampu LED PJUTS sebelum perakitan ke dalam enclosure box.",
+                role: "Perancang & Peneliti Tugas Akhir",
+                impact: "SCC 13.8V, MCB DC & Baterai Lithium",
+                year: "Politeknik Negeri Madiun (2025)"
+            },
+            {
+                title: "23. Tahap 3 TA: Kalibrasi Bentuk Gelombang Output Modified Sine Wave",
+                category: "Tugas Akhir — Politeknik Negeri Madiun",
+                type: "image",
+                src: "proyek-23.jpg",
+                desc: "Pengukuran dan penyetelan karakteristik sinyal output (Vmax, Vmin, RMS, dan frekuensi) pada osiloskop untuk memastikan gelombang Modified Sine Wave stabil sesuai spesifikasi beban lampu PJUTS.",
+                role: "Perancang & Peneliti Tugas Akhir",
+                impact: "Kalibrasi Sinyal Modified Sine Wave",
+                year: "Politeknik Negeri Madiun (2025)"
+            },
+            {
+                title: "24. Tahap 4 TA: Pengujian Tegangan Keluaran Trafo Step-Up 236.6V AC",
+                category: "Tugas Akhir — Politeknik Negeri Madiun",
+                type: "image",
+                src: "proyek-24.jpg",
+                desc: "Pengujian fungsi konversi daya dari sumber 12V DC menjadi tegangan bolak-balik (AC) melalui rangkaian PCB driver dan transformator step-up CT, menghasilkan tegangan keluaran terukur 236.6V AC pada Digital Multimeter.",
+                role: "Perancang & Peneliti Tugas Akhir",
+                impact: "Output 236.6V AC (12V DC Step-Up)",
+                year: "Politeknik Negeri Madiun (2025)"
+            },
+            {
+                title: "25. Tahap 5 TA: Packaging Rangkaian Inverter ke Enclosure Box & Kipas DC",
+                category: "Tugas Akhir — Politeknik Negeri Madiun",
+                type: "image",
+                src: "proyek-25.jpg",
+                desc: "Perakitan akhir komponen ke dalam box hitam pelindung mencakup pemasangan trafo step-up, PCB driver, kipas pendingin DC untuk sirkulasi panas, saklar power, stop kontak output AC, dan terminal binding post DC (+/-).",
+                role: "Perancang & Peneliti Tugas Akhir",
+                impact: "Box Enclosure, Cooling Fan & Binding Post",
+                year: "Politeknik Negeri Madiun (2025)"
+            },
+            {
+                title: "26. Tahap 6 TA: Uji Beban Penuh pada Panel Kontrol & Lampu PJUTS",
+                category: "Tugas Akhir — Politeknik Negeri Madiun",
+                type: "image",
+                src: "proyek-26.jpg",
+                desc: "Pengujian performa beban penuh di mana box inverter terhubung dengan panel kontrol PLTS (SCC terbaca 13.3V, MCB DC, terminal blok) dan mampu menyalakan lampu jalan PJUTS secara stabil.",
+                role: "Perancang & Peneliti Tugas Akhir",
+                impact: "Uji Beban Lampu PJUTS Menyala",
+                year: "Politeknik Negeri Madiun (2025)"
+            },
+            {
+                title: "27. Tahap 7 TA: Implementasi Final pada Simulator Tiang PJUTS",
+                category: "Tugas Akhir — Politeknik Negeri Madiun",
+                type: "image",
+                src: "proyek-27.jpg",
+                desc: "Instalasi keseluruhan sistem PLTS dan unit inverter hasil perancangan ke dalam box panel outdoor pada tiang simulator Penerangan Jalan Umum Tenaga Surya (PJUTS) di laboratorium Politeknik Negeri Madiun.",
+                role: "Perancang & Peneliti Tugas Akhir",
+                impact: "Sistem Simulator Tiang PJUTS",
+                year: "Politeknik Negeri Madiun (2025)"
+            }
+        ];
+
+        // Toggle Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Filter & Pencarian Proyek
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        const searchInput = document.getElementById('searchInput');
+        const emptyState = document.getElementById('emptyState');
+        let currentCategory = 'all';
+
+        function filterProjects() {
+            const query = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            projectCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const title = card.getAttribute('data-title').toLowerCase();
+                const text = card.innerText.toLowerCase();
+
+                const matchesCategory = currentCategory === 'all' || category.includes(currentCategory);
+                const matchesSearch = title.includes(query) || text.includes(query);
+
+                if (matchesCategory && matchesSearch) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Sembunyikan header grup perusahaan/TA jika tidak ada kartu yang cocok di grup tersebut
+            ['group-btiig', 'group-global', 'group-ta'].forEach(groupId => {
+                const groupEl = document.getElementById(groupId);
+                if (groupEl) {
+                    const visibleInGroup = groupEl.querySelectorAll('.project-card:not(.hidden)').length;
+                    groupEl.classList.toggle('hidden', visibleInGroup === 0);
+                }
+            });
+
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // Event listener untuk semua tombol filter kategori & perusahaan
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-darkBg', 'text-white', 'active');
+                    b.classList.add('text-gray-600');
+                });
+                btn.classList.add('bg-darkBg', 'text-white', 'active');
+                btn.classList.remove('text-gray-600');
+                currentCategory = btn.getAttribute('data-filter');
+                filterProjects();
+            });
+        });
+
+        function focusSearch() {
+            const section = document.getElementById('proyek');
+            if (section) section.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => searchInput.focus(), 400);
+        }
+
+        // Kontrol Modal Detail Proyek (Mendukung Pemutaran Video & Gambar Otomatis)
+        function openProjectModal(index) {
+            const data = projectsData[index];
+            const modalVideo = document.getElementById('modalVideo');
+            const modalImg = document.getElementById('modalImg');
+
+            modalVideo.pause();
+            modalVideo.classList.add('hidden');
+            modalImg.classList.add('hidden');
+
+            if (data.type === 'video') {
+                modalVideo.src = data.src;
+                modalVideo.poster = data.fallbackImg || '';
+                modalVideo.classList.remove('hidden');
+                modalVideo.onerror = () => {
+                    modalVideo.classList.add('hidden');
+                    modalImg.src = data.fallbackImg || 'https://placehold.co/800x500/1e293b/C6F45E?text=' + encodeURIComponent(data.src);
+                    modalImg.classList.remove('hidden');
+                };
+                modalVideo.play().catch(() => {});
+            } else {
+                modalImg.src = data.src;
+                modalImg.onerror = () => {
+                    modalImg.src = 'https://placehold.co/800x500/1e293b/C6F45E?text=' + encodeURIComponent(data.src);
+                };
+                modalImg.classList.remove('hidden');
+            }
+
+            document.getElementById('modalBadge').textContent = data.category;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalDesc').textContent = data.desc;
+            document.getElementById('modalRole').textContent = data.role;
+            document.getElementById('modalImpact').textContent = data.impact;
+            document.getElementById('modalYear').textContent = data.year;
+
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modalVideo = document.getElementById('modalVideo');
+            modalVideo.pause();
+            modalVideo.removeAttribute('src');
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Kontrol Modal Kontak
+        function openContactModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Kontrol Modal Showreel / CV
+        function openShowreelModal() {
+            const modal = document.getElementById('showreelModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeShowreelModal() {
+            const modal = document.getElementById('showreelModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Kontrol Modal Pratinjau Foto Sertifikat
+        function openCertModal(imgSrc, titleText) {
+            const certImg = document.getElementById('certModalImg');
+            certImg.src = imgSrc;
+            certImg.onerror = () => {
+                certImg.src = 'https://placehold.co/1000x700/1e293b/C6F45E?text=' + encodeURIComponent(imgSrc);
+            };
+            document.getElementById('certModalTitle').textContent = titleText;
+            const modal = document.getElementById('certModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCertModal() {
+            const modal = document.getElementById('certModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Tutup modal saat klik area luar
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'projectModal') closeProjectModal();
+            if (e.target.id === 'contactModal') closeContactModal();
+            if (e.target.id === 'showreelModal') closeShowreelModal();
+            if (e.target.id === 'certModal') closeCertModal();
+        });
+    </script>
+</body>
+</html>
